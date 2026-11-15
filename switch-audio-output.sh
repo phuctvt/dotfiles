@@ -1,16 +1,14 @@
-options="HiFi: Speaker: sink|HiFi: HDMI1: sink"
+options=$(pactl list short sinks | awk '{print $2 " [" $NF "]"}')
 
-chosen="$(echo -e "$options" | \
-    rofi -sep '|' -dmenu -p "Audio output" -location 3 -yoffset 40 -l 2 \
+line_count=$(echo "$options" | wc -l)
+
+chosen="$(echo "$options" | \
+    rofi -dmenu -p "Audio output" -location 3 -yoffset 40 -l "$line_count" \
     -hover-select -theme gruvbox-dark-soft \
-    -theme-str 'window { width: 300px; }' \
+    -theme-str 'window { width: 920px; }' \
     -me-select-entry '' -me-accept-entry 'MousePrimary')"
 
-case "$chosen" in
-    "HiFi: Speaker: sink")
-        pactl set-default-sink alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink
-        ;;
-    "HiFi: HDMI1: sink")
-        pactl set-default-sink alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__HDMI1__sink
-        ;;
-esac
+if [ -n "$chosen" ]; then
+    sink_name=$(echo "$chosen" | awk '{print $1}')
+    pactl set-default-sink "$sink_name"
+fi
