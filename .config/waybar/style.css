@@ -11,32 +11,49 @@ window#waybar {
     border-bottom: 1px solid rgba(100, 114, 125, 0.5);
 }
 
+window#waybar > box {
+    padding-left: 7px;
+    padding-right: 7px;
+}
+
 tooltip {
   background: rgba(43, 48, 59, 0.9);
   border: 1px solid rgba(100, 114, 125, 0.5);
   border-radius: 5px;
 }
 
+#workspaces {
+    background: #9f9f9f26;
+    border-radius: 20px;
+    margin: 5px 0;
+}
+
+/* Inactive workspaces */
 #workspaces button {
-    border-bottom: 1px solid transparent;
     transition: none;
+    background: transparent;
+    border-radius: 20px;
+    padding: 2px 9px;
+    box-shadow: none;
+    border: none;
 }
 
 #workspaces button.active {
-    background: #64727D;
-    border-bottom: 1px solid white;
+    background: #ffffff65;
 }
 
+#workspaces button.active:hover {
+    background: #ffffff65;
+}
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
     box-shadow: none;
     text-shadow: none;
 }
 
 .modules-right label.module,
 .modules-right #tray {
-    background-color: rgba(159, 159, 159, 0.15);
+    background-color: #9f9f9f26;
     padding: 0px 10px;
     margin: 5px 0;
     border-radius: 20px;
