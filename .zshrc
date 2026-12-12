@@ -15,6 +15,7 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
 export PATH="/home/phuc/.local/bin:$PATH"
+export GIT_EDITOR=vim
 
 autoload -Uz promptinit && promptinit
 prompt fade blue
