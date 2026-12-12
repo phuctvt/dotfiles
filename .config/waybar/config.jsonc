@@ -25,9 +25,22 @@
         "spacing": 10
     },
     "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<tt>{calendar}</tt>",
         "format": "{:%H:%M • %d/%m/%Y}",
-        "format-alt": "{:%d/%m/%Y}"
+        "format-alt": "{:%d/%m/%Y}",
+        "calendar": {
+            "mode-mon-col": 3,
+            "first-day-of-week": 1,
+            "format": {
+                "today": "<span underline='single'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_down",
+            "on-scroll-down": "shift_up",
+            "on-click-middle": "shift_reset",
+            "on-click-right": "mode"
+        }
     },
     "temperature": {
         "critical-threshold": 80,
