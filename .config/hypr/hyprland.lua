@@ -306,15 +306,24 @@ hl.window_rule({
     move = { "monitor_w - window_w - 340", "40" },
 })
 hl.window_rule({
-  name = "chrome-pip",
-  match = {
-    class = "^(google-chrome)$",
-    title = "negative:.*Google Chrome$",
-  },
-  float = true,
-  no_shadow = true,
-  border_size = 0,
-  no_blur = true,
-  size = {480, 270},
-  move = {"monitor_w - window_w - 10", 45},
+    name = "chrome-pip",
+    match = {
+        class = "^(google-chrome)$",
+        title = "negative:.*Google Chrome$",
+    },
+    float = true,
+    no_shadow = true,
+    border_size = 0,
+    no_blur = true,
+    size = {480, 270},
+    move = {"monitor_w - window_w - 10", 45},
+})
+hl.window_rule({
+    name = "chrome-live-caption",
+    match = {
+        title = "^(Live Caption)$",
+    },
+    no_shadow = true,
+    border_size = 0,
+    no_blur = true,
 })
