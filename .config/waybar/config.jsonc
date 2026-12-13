@@ -15,8 +15,6 @@
         "custom/ext-backlight",
         "backlight",
         "network",
-        "temperature",
-        "power-profiles-daemon",
         "battery",
         "clock",
         "custom/power"
@@ -41,10 +39,6 @@
             "on-click-middle": "shift_reset",
             "on-click-right": "mode"
         }
-    },
-    "temperature": {
-        "critical-threshold": 80,
-        "format": "{temperatureC}°C"
     },
     "backlight": {
         "format": "{percent}% {icon}",
@@ -75,17 +69,6 @@
         "format-alt": "{time} {icon}",
         "format-icons": ["", "", "", "", ""]
     },
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
-    },
     "network": {
         "format-wifi": "{essid} ",
         "format-ethernet": "{ipaddr}/{cidr} 󰊗",
@@ -114,15 +97,8 @@
         "on-click": "pavucontrol -t 3"
     },
     "custom/power": {
-        "format" : "⏻",
-		"tooltip": false,
-		"menu": "on-click",
-		"menu-file": "$HOME/.config/waybar/power_menu.xml", 
-		"menu-actions": {
-			"shutdown": "systemctl poweroff",
-			"reboot": "reboot",
-			"suspend": "systemctl suspend",
-			"hibernate": "systemctl hibernate"
-		}
+        "format" : "󰣇",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/toggle-action-panel.sh"
     }
 }

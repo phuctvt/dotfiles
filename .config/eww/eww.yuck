@@ -1,0 +1,61 @@
+(defvar current_profile "")
+(defvar cpu_temp "")
+(defvar nvme_temp "")
+(defvar wifi_temp "")
+
+(defwindow action-panel-closer
+  :monitor 0
+  :geometry (geometry :width "100%" :height "100%")
+  :stacking "overlay"
+  :focusable false
+  (eventbox :onclick "eww close action-panel action-panel-closer"))
+
+(defwindow action-panel
+  :monitor 0
+  :geometry (geometry :x "5px"
+                      :y "5px"
+                      :width "280px"
+                      :anchor "top right")
+  :stacking "overlay"
+  :focusable false
+  (panel_layout))
+
+(defwidget panel_layout []
+  (box :class "panel-box" :orientation "v" :space-evenly false :spacing 12
+    ;; 1. Power Actions
+    (box :orientation "h" :spacing 10
+      (eventbox :cursor "pointer"
+        (button :class "btn-power shutdown"
+                :onclick "systemctl poweroff"
+                "⏻  Shutdown"))
+      (eventbox :cursor "pointer"
+        (button :class "btn-power reboot"
+                :onclick "reboot"
+                "  Reboot")))
+
+    ;; 2. Power Profiles
+    (box :class "section" :orientation "v" :space-evenly false :spacing 8
+      (label :class "section-title" :halign "start" :text "Power Profile")
+      (box :orientation "h" :spacing 8
+        (profile_btn :label "  Saver" :mode "power-saver")
+        (profile_btn :label "  Balanced" :mode "balanced")
+        (profile_btn :label "  Perf" :mode "performance")))
+
+    ;; 3. Temperatures
+    (box :class "section" :orientation "v" :space-evenly false :spacing 6
+      (label :class "section-title" :halign "start" :text "Temperatures")
+      (sensor_row :icon "" :name "CPU" :val cpu_temp)
+      (sensor_row :icon "" :name "NVMe SSD"    :val nvme_temp)
+      (sensor_row :icon "" :name "Wi-Fi Card"  :val wifi_temp))))
+
+(defwidget profile_btn [label mode]
+  (eventbox :cursor "pointer"
+    (button :class {current_profile == mode ? "btn-profile active" : "btn-profile"}
+            :timeout "1s"
+            :onclick "powerprofilesctl set ${mode} && eww update current_profile=${mode}"
+            label)))
+
+(defwidget sensor_row [icon name val]
+  (box :class "sensor-row" :orientation "h"
+    (label :class "sensor-name" :halign "start" :text "${icon}  ${name}")
+    (label :class "sensor-val"  :halign "end"   :text val)))

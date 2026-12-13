@@ -1,0 +1,63 @@
+* {
+  all: unset;
+  font-family: Roboto, "Symbols Nerd Font Mono", sans-serif;
+  font-size: 16px;
+  color: white;
+}
+
+.panel-box {
+  background-color: rgba(43, 48, 59, 0.95);
+  border: 1px solid rgba(100, 114, 125, 0.7);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.section {
+  background-color: rgba(159, 159, 159, 0.18);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: rgb(196, 196, 196);
+  margin-left: 4px;
+}
+
+.btn-power, .btn-profile {
+  background-color: rgba(159, 159, 159, 0.25);
+  color: rgb(225, 225, 225);
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+.btn-power:hover, .btn-profile:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  color: white;
+}
+
+.btn-profile {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.btn-profile.active {
+  background-color: rgba(255, 255, 255, 0.45);
+  color: white;
+}
+
+.sensor-row {
+  padding: 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sensor-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.sensor-name, .sensor-val {
+  font-size: 14px;
+  color: rgb(210, 210, 210);
+}
