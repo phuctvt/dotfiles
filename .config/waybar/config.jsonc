@@ -47,10 +47,10 @@
         "format": "{temperatureC}°C"
     },
     "backlight": {
-        // "device": "acpi_video1",
         "format": "{percent}% {icon}",
         "format-icons": ["", "", "", "", "", "", "", "", ""],
-        "min-brightness": 1
+        "min-brightness": 1,
+        "scroll-step": 5
     },
     "custom/ext-backlight": {
         "exec": "~/.config/waybar/ext-brightness.sh",
