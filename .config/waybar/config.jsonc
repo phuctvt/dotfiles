@@ -57,6 +57,7 @@
         "return-type": "json",
         "format": "{}",
         "interval": "once",
+        "signal": 1,
         "exec-on-event": true,
         "on-scroll-up": "ddcutil setvcp 10 + 5",
         "on-scroll-down": "ddcutil setvcp 10 - 5",
