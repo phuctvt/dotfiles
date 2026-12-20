@@ -11,6 +11,7 @@
     ],
     "modules-right": [
         "tray",
+        "custom/screenshot",
         "pulseaudio",
         "custom/ext-backlight",
         "backlight",
@@ -64,7 +65,7 @@
         },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% 󰃨",
+        "format-charging": "{capacity}% 󱐋",
         "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",
         "format-icons": ["", "", "", "", ""]
@@ -95,6 +96,11 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol -t 3"
+    },
+    "custom/screenshot": {
+        "format": "󰹑",
+        "tooltip-format": "Screenshot",
+        "on-click": "hyprscreenshot"
     },
     "custom/power": {
         "format" : "󰣇",

@@ -71,3 +71,7 @@ menuitem {
 menuitem:hover {
     background-color: #757575;
 }
+
+#custom-screenshot {
+    padding-top: 2px;
+}
