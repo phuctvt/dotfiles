@@ -287,14 +287,6 @@ hl.window_rule({
 })
 hl.window_rule({
     match = {
-        class = "google-chrome",
-        workspace = "m[DP-2]"
-    },
-    pseudo = true,
-    size = "1472 1125",
-})
-hl.window_rule({
-    match = {
         class = "^(nwg-displays|org\\.fcitx\\.Fcitx5\\.Addon\\.Lotus\\.Settings)$",
     },
     float = true,
