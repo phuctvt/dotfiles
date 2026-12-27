@@ -111,7 +111,7 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "pavucontrol -t 3"
+        "on-click": "pkill -x pavucontrol || pavucontrol -t 3"
     },
     "custom/wide-gaps": {
         "exec": "~/.config/waybar/wide-gaps.sh",
