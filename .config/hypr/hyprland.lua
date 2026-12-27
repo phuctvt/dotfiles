@@ -244,11 +244,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
-hl.workspace_rule({
-    workspace = "1",
-    monitor = "DP-2",
-    default = true,
-})
+require("monitor-workspaces")
 require("wide-gaps")
 hl.workspace_rule({
   workspace = "f[1]",
