@@ -6,7 +6,7 @@
         "hyprland/window"
     ],
     "modules-center": [
-        "hyprland/workspaces",
+        "group/workspaces-group",
         "hyprland/submap"
     ],
     "modules-right": [
@@ -20,6 +20,22 @@
         "clock",
         "custom/power"
     ],
+    "group/workspaces-group": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/magic",
+            "hyprland/workspaces"
+        ]
+    },
+    "hyprland/workspaces": {
+        "cursor": true
+    },
+    "custom/magic": {
+        "exec": "~/.config/waybar/magic-workspace.sh",
+        "return-type": "json",
+        "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"magic\")'",
+        "tooltip": false
+    },
     "tray": {
         "spacing": 10
     },

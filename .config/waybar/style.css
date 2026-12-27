@@ -22,28 +22,55 @@ tooltip {
   border-radius: 5px;
 }
 
-#workspaces {
+/* Pill around the magic button and the workspaces */
+#workspaces-group {
     background: #9f9f9f26;
     border-radius: 20px;
     margin: 5px 0;
 }
 
-/* Inactive workspaces */
+/* Both labels need the same padding and min-width to match in size.
+   min-width fits a bold "M", so nothing shifts when a label turns bold. */
+#custom-magic,
+#workspaces button label {
+    padding: 3px 9px;
+    min-width: 16px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Keep the glow inside the pill's rounded ends */
+#custom-magic {
+    border-radius: 20px 0 0 20px;
+}
+
+#workspaces button:last-child label {
+    border-radius: 0 20px 20px 0;
+}
+
+/* Active: bold white text with a soft glow behind it */
+#custom-magic.active,
+#workspaces button.active label {
+    color: white;
+    font-weight: bold;
+    background-image: radial-gradient(ellipse farthest-side at center,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.09) 45%,
+        rgba(255, 255, 255, 0) 100%);
+}
+
 #workspaces button {
     transition: none;
-    background: transparent;
-    border-radius: 20px;
-    padding: 2px 9px;
+    background-color: transparent;
+    /* separator: a border can't be shorter than the button, so draw it */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13));
+    background-size: 1px 50%;
+    background-position: left center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    padding: 0;
+    min-width: 0;
     box-shadow: none;
     border: none;
-}
-
-#workspaces button.active {
-    background: #ffffff65;
-}
-
-#workspaces button.active:hover {
-    background: #ffffff65;
 }
 
 #workspaces button:hover {
