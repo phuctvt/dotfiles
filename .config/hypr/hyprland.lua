@@ -174,6 +174,11 @@ hl.gesture({
     action = "workspace"
 })
 
+hl.device({
+    name = "logitech-m720-triathlon-multi-device-mouse-1",
+    sensitivity = -0.5,
+})
+
 
 ---------------------
 ---- KEYBINDINGS ----
