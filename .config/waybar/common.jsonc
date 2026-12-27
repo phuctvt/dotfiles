@@ -92,7 +92,7 @@
         "tooltip-format": "{ifname} via {gwaddr} ({signalStrength}%)",
         "format-linked": "{ifname} (No IP) 󰊗",
         "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "on-click": "kitty sudo wifitui"
     },
     "pulseaudio": {
         "scroll-step": 5,
