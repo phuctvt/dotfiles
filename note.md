@@ -2,6 +2,10 @@ Hyprland (or Wayland in general?) is better than Xorg:
 * High quality resolution scaling.
 * Animation is smooth.
 
+## Configuration
+
+Try to have configurations that support both keyboard and mouse.
+
 ## Troubleshoot
 
 ### Cannot switch audio output
