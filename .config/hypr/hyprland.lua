@@ -249,18 +249,7 @@ hl.workspace_rule({
     monitor = "DP-2",
     default = true,
 })
-hl.workspace_rule({
-  workspace = "m[DP-2] w[t1]",
-  gaps_out = { top = 100, bottom = 100, left = 450, right = 450 },
-})
-hl.workspace_rule({
-  workspace = "m[DP-2] w[t2]",
-  gaps_out = { top = 100, bottom = 100, left = 200, right = 200 },
-})
-hl.workspace_rule({
-    workspace = "m[DP-2] w[t3-99]",
-    gaps_out = { top = 10, bottom = 10, left = 200, right = 200 },
-})
+require("wide-gaps")
 hl.workspace_rule({
   workspace = "f[1]",
   gaps_out = 0,

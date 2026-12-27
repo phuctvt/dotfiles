@@ -11,6 +11,7 @@
     ],
     "modules-right": [
         "tray",
+        "custom/wide-gaps",
         "custom/screenshot",
         "pulseaudio",
         "group/brightness", // defined per monitor in config.jsonc
@@ -111,6 +112,14 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol -t 3"
+    },
+    "custom/wide-gaps": {
+        "exec": "~/.config/waybar/wide-gaps.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 2,
+        "exec-on-event": false, // toggle_wide_gaps() signals waybar itself
+        "on-click": "hyprctl eval 'toggle_wide_gaps()'"
     },
     "custom/screenshot": {
         "format": "󰹑",
