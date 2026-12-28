@@ -31,3 +31,20 @@ pactl set-source-mute @DEFAULT_SOURCE@ 1
 # This command stores for ALSA
 sudo alsactl store
 ```
+
+### Chrome does not open after shutdown without closing it first
+
+Error: `The profile appears to be in use by another Google Chrome process (1681) on another computer (archlinux)`.
+
+Chrome's lock is `<hostname>-<pid>`, and Chrome only clears a leftover lock if the hostname still matches. Without a static hostname, it changes between `archlinux` (default) and the IP address (set by the network). So set a static one:
+
+```
+# Close Chrome first
+sudo hostnamectl set-hostname archlinux
+
+# If Chrome is still blocked by the old lock (one time action, make sure that Chrome is not running)
+rm -f ~/.config/google-chrome/Singleton*
+
+# Check: should be archlinux-<pid> when Chrome is running
+readlink ~/.config/google-chrome/SingletonLock
+```
